@@ -1,5 +1,7 @@
 # Красолоджи · демо главной (Уфа)
 
+Живое демо: https://purich755.github.io/Krasology/ (каждый пуш в main деплоится через GitHub Actions).
+
 Демо главной для сети студий маникюра и педикюра «Красолоджи»: ул. Юрия Гагарина, 60 и ул. Софьи Перовской, 50. Next.js 15 (App Router, статический экспорт), TypeScript, CSS Modules, GSAP (ScrollTrigger, Flip, Draggable, Inertia), Lenis, next/font (Prata, Geologica, Marck Script, кириллица).
 
 ## Запуск
