@@ -1,0 +1,11 @@
+.foot { background: var(--ink); color: var(--base); padding: 64px 0 28px; }
+.grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 32px; align-items: start; }
+.logo { width: 150px; color: var(--rosette-soft); }
+.since { margin-top: 14px; font-size: 14px; color: color-mix(in oklab, var(--base) 70%, transparent); }
+.col p { margin-top: 10px; font-size: 15px; color: color-mix(in oklab, var(--base) 74%, transparent); }
+.phone { font-size: 22px; font-weight: 600; text-decoration: none; }
+.links { display: grid; gap: 6px; font-size: 16px; }
+.links a { text-decoration: none; padding: 2px 0; }
+.links a:hover { color: var(--rosette-soft); text-decoration: underline; text-underline-offset: 4px; }
+.demo { margin-top: 48px; padding-top: 18px; border-top: 1px solid color-mix(in oklab, var(--base) 14%, transparent); font-size: 13px; color: color-mix(in oklab, var(--base) 60%, transparent); }
+@media (max-width: 760px) { .grid { grid-template-columns: minmax(0, 1fr); } }

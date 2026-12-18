@@ -1,0 +1,42 @@
+.masters { padding: clamp(84px, 10vw, 140px) 0 clamp(70px, 8vw, 110px); background: var(--rosette-soft); }
+.head { display: flex; align-items: end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.title { font-size: clamp(36px, 4.6vw, 64px); max-width: 16ch; text-wrap: balance; }
+.switch { display: inline-grid; grid-auto-flow: column; gap: 4px; padding: 4px; border-radius: 999px; background: color-mix(in oklab, var(--rosette) 14%, var(--rosette-soft)); }
+.switch button { min-height: 44px; padding: 0 20px; border-radius: 999px; font-weight: 500; white-space: nowrap; }
+.switch button[aria-selected='true'] { background: var(--base); font-weight: 600; box-shadow: var(--wine-shadow); }
+.levels { display: grid; grid-template-columns: 1fr 1.15fr 1.25fr; gap: 0; margin-top: 34px; border-top: 1px solid color-mix(in oklab, var(--rosette-deep) 20%, transparent); }
+.level { padding: 18px 24px 0 0; }
+.level + .level { padding-left: 24px; border-left: 1px solid color-mix(in oklab, var(--rosette-deep) 20%, transparent); }
+.level dt { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.level dd { margin-top: 4px; color: var(--muted-ink); font-size: 16px; }
+.mark { width: 12px; height: 20px; border-radius: 999px 999px 4px 4px; flex: none; }
+
+.view { width: var(--wrap); margin: 40px auto 0; overflow: visible; }
+.track { display: flex; gap: 18px; width: max-content; cursor: grab; touch-action: pan-y; }
+.card {
+  width: 260px; flex: none; padding: 10px 10px 18px; border-radius: 140px 140px 26px 26px; background: var(--base);
+  box-shadow: 0 16px 30px -22px color-mix(in oklab, var(--rosette-deep) 70%, transparent);
+  transition: transform 0.35s var(--ease-out), box-shadow 0.35s;
+}
+.card:hover { transform: translateY(-6px); box-shadow: 0 26px 40px -22px color-mix(in oklab, var(--rosette-deep) 80%, transparent); }
+.photo { aspect-ratio: 3 / 4; border-radius: 130px 130px 18px 18px; overflow: hidden; background: var(--nude); }
+.photo picture { width: 100%; height: 100%; }
+.img { width: 100%; height: 100% !important; object-fit: cover; -webkit-user-drag: none; user-select: none; }
+.initials { display: grid; place-items: center; width: 100%; height: 100%; font-size: 96px; color: var(--base); }
+.meta { padding: 16px 8px 0; }
+.name { font-size: 24px; line-height: 1.1; }
+.lvl { margin-top: 4px; font-size: 15px; color: var(--muted-ink); }
+.book { margin-top: 14px; width: 100%; min-height: 44px; padding: 0 12px; font-size: 15px; }
+
+@media (max-width: 860px) {
+  .levels { grid-template-columns: minmax(0, 1fr); }
+  .level, .level + .level { padding: 14px 0; border-left: 0; border-bottom: 1px solid color-mix(in oklab, var(--rosette-deep) 16%, transparent); }
+  .view { width: auto; margin-top: 28px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+  .view::-webkit-scrollbar { display: none; }
+  .track { padding: 8px var(--gutter) 24px; cursor: auto; touch-action: auto; }
+  .card { width: min(62vw, 250px); scroll-snap-align: start; }
+}
+@media (max-width: 420px) {
+  .switch { display: grid; grid-template-columns: auto auto; width: 100%; }
+  .switch button { padding: 0 10px; font-size: 14px; }
+}

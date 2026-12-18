@@ -1,0 +1,43 @@
+.studios { padding-top: clamp(84px, 10vw, 140px); background: var(--rosette); color: var(--base); }
+.title { font-size: clamp(36px, 4.6vw, 64px); }
+.grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 3vw, 44px); margin-top: clamp(32px, 4vw, 52px); align-items: start; }
+.cards { display: grid; gap: 18px; }
+.card { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 22px; padding: 14px; border-radius: var(--r-card); background: var(--base); color: var(--ink); box-shadow: 0 24px 40px -26px color-mix(in oklab, #3a0517 90%, transparent); }
+.ph { border-radius: 16px; overflow: hidden; aspect-ratio: 4 / 5; }
+.img { width: 100%; height: 100% !important; object-fit: cover; }
+.body { padding: 8px 8px 8px 0; display: flex; flex-direction: column; }
+.body h3 { font-size: 30px; line-height: 1.05; font-weight: 400; }
+.addr { margin-top: 8px; color: var(--muted-ink); font-size: 16px; }
+.hours { margin-top: 12px; font-size: 16px; }
+.tel { margin-top: 2px; font-size: 18px; font-weight: 600; text-decoration: none; width: fit-content; }
+.tel:hover { color: var(--rosette); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 18px; }
+.acts :global(.btn) { min-height: 44px; padding: 0 18px; font-size: 15px; }
+
+.map { position: relative; border-radius: var(--r-card); overflow: hidden; background: var(--base); box-shadow: 0 24px 40px -26px color-mix(in oklab, #3a0517 90%, transparent); max-height: 720px; width: 100%; }
+.mapImg { width: 100%; height: 100% !important; object-fit: cover; }
+.pin { position: absolute; display: flex; flex-direction: column; align-items: center; translate: -50% -100%; text-decoration: none; }
+.pinTip { width: 30px; height: 42px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: var(--rosette); box-shadow: inset 0 0 0 3px var(--base), 0 8px 14px -6px color-mix(in oklab, var(--rosette-deep) 90%, transparent); order: 2; }
+.pinLabel { order: 1; margin-bottom: 6px; padding: 6px 12px; border-radius: 999px; background: var(--rosette-deep); color: var(--base); font-size: 14px; font-weight: 600; white-space: nowrap; }
+.pin[data-side='l'] .pinLabel { translate: 28% 0; }
+.pin[data-side='r'] .pinLabel { translate: -22% 0; }
+.osm { position: absolute; right: 8px; bottom: 6px; font-size: 11px; color: var(--rosette-deep); background: color-mix(in oklab, var(--base) 80%, transparent); padding: 2px 6px; border-radius: 6px; }
+
+.banner { position: relative; margin-top: clamp(70px, 8vw, 110px); height: clamp(320px, 44vw, 560px); overflow: hidden; background: var(--rosette-deep); }
+.bannerPic { position: absolute; inset: 0 0 0 38%; }
+.banner::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--rosette-deep) 38%, color-mix(in oklab, var(--rosette-deep) 55%, transparent) 46%, transparent 60%); }
+.bannerTxt { position: absolute; left: var(--gutter); bottom: clamp(28px, 4vw, 56px); z-index: 2; max-width: 11ch; font-size: clamp(32px, 4vw, 58px); line-height: 1.05; }
+
+@media (max-width: 1000px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .map { max-width: 560px; justify-self: center; }
+}
+@media (max-width: 600px) {
+  .card { grid-template-columns: minmax(0, 1fr); }
+  .ph { aspect-ratio: 16 / 10; }
+  .body { padding: 4px 6px 8px; }
+  .banner { height: auto; display: flex; flex-direction: column; background: var(--rosette-deep); }
+  .bannerPic { position: relative; inset: auto; height: 300px; }
+  .banner::after { inset: 0 0 auto; height: 300px; background: linear-gradient(0deg, var(--rosette-deep) 0%, transparent 34%); }
+  .bannerTxt { position: relative; left: auto; bottom: auto; padding: 4px var(--gutter) 40px; max-width: none; }
+}

@@ -1,0 +1,27 @@
+.bar {
+  position: fixed; inset: 0 0 auto; z-index: 50; height: 72px;
+  display: flex; align-items: center; gap: 28px; padding-inline: var(--gutter);
+  color: var(--base);
+  transition: background-color 0.35s, box-shadow 0.35s;
+}
+.bar::before { /* мягкий скрим над фото, пока шапка прозрачная */
+  content: ''; position: absolute; inset: 0 0 -40px; z-index: -1; pointer-events: none;
+  background: linear-gradient(to bottom, color-mix(in oklab, var(--rosette-deep) 55%, transparent) 0%, color-mix(in oklab, var(--rosette-deep) 30%, transparent) 40%, color-mix(in oklab, var(--rosette-deep) 10%, transparent) 70%, transparent 100%);
+  transition: opacity 0.35s;
+}
+.bar[data-solid] { background: var(--rosette); box-shadow: 0 10px 30px -18px color-mix(in oklab, var(--rosette-deep) 90%, transparent); }
+.bar[data-solid]::before { opacity: 0; }
+.logo { display: block; color: var(--base); line-height: 0; }
+.mark { width: 74px; height: auto; }
+.nav { display: flex; gap: 4px; margin-left: auto; }
+.nav a {
+  position: relative; padding: 8px 14px; margin-inline: -2px; border-radius: 999px;
+  text-decoration: none; font-weight: 500; font-size: 15px; white-space: nowrap;
+}
+.nav a:hover { background: color-mix(in oklab, var(--base) 14%, transparent); }
+.cta { min-height: 44px; padding: 0 20px; font-size: 15px; }
+@media (max-width: 860px) {
+  .nav { display: none; }
+  .bar { height: 64px; justify-content: space-between; }
+  .mark { width: 62px; }
+}

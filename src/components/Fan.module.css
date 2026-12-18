@@ -1,0 +1,55 @@
+.fan { --emboss-o: 0.05; padding: clamp(80px, 10vw, 140px) 0 clamp(70px, 9vw, 120px); background: var(--base); }
+.grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
+.left { position: sticky; top: 100px; }
+.title { font-size: clamp(36px, 4.2vw, 60px); max-width: 11ch; color: var(--ink); }
+
+/* веер типс на одной заклёпке, как настоящая палитра в студии */
+.ring { position: relative; width: 440px; max-width: 100%; height: 300px; margin-top: 28px; touch-action: pan-y; cursor: grab; }
+.ring:active { cursor: grabbing; }
+.rot { position: absolute; inset: 0; transform-origin: 50% 83.333%; }
+.tip {
+  position: absolute; left: calc(50% - 40px); top: 66px; width: 80px; height: 212px;
+  transform: rotate(var(--a)); transform-origin: 50% 87%;
+  border-radius: 40px 40px 18px 18px;
+}
+.tip[aria-checked='true'] { z-index: 10; }
+.tipBody { display: block; width: 100%; height: 100%; transition: transform 0.45s var(--ease-out), filter 0.3s; filter: drop-shadow(0 6px 8px color-mix(in oklab, var(--rosette-deep) 30%, transparent)); }
+.tip[aria-checked='true'] .tipBody { transform: translateY(-28px); filter: drop-shadow(0 14px 14px color-mix(in oklab, var(--rosette-deep) 40%, transparent)); }
+.tip:hover .tipBody { transform: translateY(-8px); }
+.tip[aria-checked='true']:hover .tipBody { transform: translateY(-30px); }
+.tipSvg { width: 100%; height: 100%; }
+.tipName { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.pin { position: absolute; left: calc(50% - 9px); top: calc(83.333% - 9px); width: 18px; height: 18px; border-radius: 50%; background: var(--base); box-shadow: inset 0 0 0 4px var(--cocoa), 0 2px 4px color-mix(in oklab, var(--cocoa) 50%, transparent); pointer-events: none; z-index: 20; }
+
+.note { margin-top: 6px; font-size: 26px; color: var(--rosette); transform: rotate(-3deg); width: fit-content; }
+.now { display: flex; align-items: center; gap: 14px; margin-top: 18px; font-size: 32px; line-height: 1; color: var(--ink); }
+.now small { font-size: 15px; color: var(--muted-ink); font-family: var(--sans); align-self: flex-end; padding-bottom: 4px; }
+.swatch { width: 30px; height: 30px; border-radius: 50% 50% 40% 40% / 60% 60% 40% 40%; box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 12%, transparent); }
+
+.collage { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 10px; gap: 0 14px; }
+.ph { grid-row-end: span var(--rows); margin-bottom: 14px; border-radius: var(--r-card); overflow: hidden; background: var(--nude); box-shadow: var(--wine-shadow); }
+.ph:nth-child(3n + 2) { margin-top: 36px; }
+.ph picture { width: 100%; height: 100%; }
+.phImg { width: 100%; height: 100% !important; object-fit: cover; }
+.cap { margin-top: 18px; font-size: 14px; color: var(--muted-ink); }
+
+@media (max-width: 860px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .left { position: static; }
+  .title { max-width: 14ch; }
+  .ring { width: auto; height: auto; margin: 22px calc(-1 * var(--gutter)) 0; cursor: auto; touch-action: auto;
+    overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+  .ring::-webkit-scrollbar { display: none; }
+  .rot { position: static; display: flex; gap: 6px; padding: 34px var(--gutter) 8px; width: max-content; transform: none !important; }
+  .tip { position: relative; left: auto; top: auto; width: 56px; height: 190px; transform: none !important; scroll-snap-align: start; flex: none; }
+  .tipBody { height: 148px; }
+  .tipName { position: static; width: auto; height: auto; overflow: visible; clip: auto; display: block; margin-top: 8px; font-size: 12px; text-align: center; color: var(--muted-ink); }
+  .tip[aria-checked='true'] .tipName { color: var(--ink); font-weight: 600; }
+  .pin { display: none; }
+  .note { font-size: 22px; }
+  .now { font-size: 26px; }
+  .collage { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 10px; grid-auto-rows: 8px; }
+  .ph { margin-bottom: 10px; }
+  .ph:nth-child(3n + 2) { margin-top: 0; }
+  .ph:nth-child(2) { margin-top: 28px; }
+}

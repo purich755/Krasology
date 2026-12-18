@@ -1,0 +1,14 @@
+.box { position: relative; display: inline-block; }
+.pop {
+  position: absolute; left: 0; top: calc(100% + 10px); z-index: 30; min-width: 270px;
+  padding: 10px; border-radius: 20px; background: var(--base); color: var(--ink);
+  box-shadow: 0 24px 50px -20px color-mix(in oklab, var(--rosette-deep) 80%, transparent);
+  opacity: 0; transform: translateY(-6px); pointer-events: none; visibility: hidden;
+  transition: opacity 0.2s, transform 0.25s var(--ease-out), visibility 0s 0.25s;
+}
+.right { left: auto; right: 0; }
+.pop[data-open] { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition: opacity 0.2s, transform 0.25s var(--ease-out); }
+.hint { display: block; padding: 4px 12px 8px; font-size: 13px; color: var(--muted-ink); }
+.item { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px; border-radius: 14px; text-decoration: none; font-weight: 600; white-space: nowrap; }
+.item small { font-weight: 400; font-size: 13px; color: var(--muted-ink); }
+.item:hover { background: var(--rosette-soft); }

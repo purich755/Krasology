@@ -1,0 +1,37 @@
+.kraso { padding: clamp(80px, 9vw, 130px) 0; background: var(--nude); }
+.title { font-size: clamp(36px, 4.4vw, 62px); margin-bottom: clamp(26px, 3vw, 40px); }
+.list { display: flex; gap: 10px; height: 70vh; height: 70svh; min-height: 460px; max-height: 760px; }
+.item {
+  position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border-radius: var(--r-card);
+  background: var(--rosette-deep); color: var(--base);
+  box-shadow: 0 24px 40px -26px color-mix(in oklab, var(--rosette-deep) 80%, transparent);
+}
+.item[data-active] { flex: 5.2 1 0; }
+.hit { position: absolute; inset: 0; z-index: 4; border-radius: inherit; }
+.pic { position: absolute; inset: 0; }
+.img { width: 100%; height: 100% !important; object-fit: cover; transition: transform 1.2s var(--ease-out); transform: scale(1.06); }
+.item[data-active] .img { transform: scale(1); }
+.veil {
+  position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(to top, color-mix(in oklab, var(--rosette-deep) 92%, transparent) 0%, color-mix(in oklab, var(--rosette-deep) 70%, transparent) 22%, color-mix(in oklab, var(--rosette-deep) 30%, transparent) 50%, color-mix(in oklab, var(--rosette-deep) 12%, transparent) 75%, transparent 100%);
+  transition: background-color 0.5s;
+}
+.item:not([data-active]) .veil { background-color: color-mix(in oklab, var(--rosette-deep) 48%, transparent); }
+.letter {
+  position: absolute; left: 22px; bottom: 14px; z-index: 2; font-size: 64px; line-height: 1;
+  transform-origin: 0 100%; transition: transform 0.7s var(--ease-out), color 0.5s;
+}
+.item[data-active] .letter { transform: scale(2.5); color: var(--lime); }
+.body { position: absolute; left: clamp(150px, 13vw, 200px); right: 26px; bottom: 30px; z-index: 3; max-width: 420px; }
+.item:not([data-active]) .body { opacity: 0; visibility: hidden; }
+.h { font-size: clamp(20px, 1.7vw, 26px); font-weight: 600; }
+.d { margin-top: 8px; font-size: 16px; color: color-mix(in oklab, var(--base) 88%, transparent); }
+
+@media (max-width: 860px) {
+  .list { flex-direction: column; height: auto; min-height: 0; max-height: none; gap: 8px; }
+  .item { flex: none; height: 86px; }
+  .item[data-active] { flex: none; height: 400px; }
+  .letter { font-size: 44px; left: 18px; bottom: 16px; }
+  .item[data-active] .letter { transform: scale(2); }
+  .body { left: 18px; right: 18px; bottom: 112px; }
+}

@@ -1,0 +1,82 @@
+.hero {
+  --band: 60px;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 60fr) minmax(0, 40fr);
+  grid-template-rows: minmax(0, 1fr) var(--band);
+  height: 100vh; height: 100svh;
+  min-height: 660px; max-height: 1100px;
+  background: var(--rosette);
+  color: var(--base);
+}
+.sentinel { position: absolute; inset: 0 0 auto; height: 55%; pointer-events: none; }
+
+.photo {
+  position: relative; overflow: hidden; grid-row: 1; background: var(--rosette-deep);
+}
+/* фото видно с первого кадра (LCP), только «отъезжает» камера от неона; маска отложила бы LCP до конца анимации */
+.photo > :first-child { animation: reveal 1.4s var(--ease-out) both; transform-origin: 46% 60%; }
+@keyframes reveal { from { transform: scale(1.12); } to { transform: none; } }
+.pic { position: absolute; inset: 0; }
+.img { width: 100%; height: 100% !important; object-fit: cover; object-position: 46% 62%; }
+
+.copy {
+  --emboss-o: 0.14; --emboss-c: var(--rosette-deep);
+  position: relative; grid-row: 1;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 96px clamp(28px, 4vw, 64px) 48px;
+}
+.inner { max-width: 560px; }
+.title { font-size: clamp(46px, 5vw, 82px); line-height: 1.02; display: flex; flex-direction: column; }
+.line { display: block; animation: rise 0.9s var(--ease-out) both; }
+.line:nth-child(2) { animation-delay: 0.12s; }
+@keyframes rise { from { transform: translateY(0.42em); opacity: 0.18; } to { transform: none; opacity: 1; } }
+.lead { margin-top: 22px; max-width: 30ch; font-size: clamp(17px, 1.35vw, 20px); line-height: 1.45; animation: rise 0.9s 0.22s var(--ease-out) both; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; animation: rise 0.9s 0.3s var(--ease-out) both; }
+
+/* стикер-типса цвета лайм, стоит на шве фото и стены */
+.sticker {
+  position: absolute; left: -64px; top: 17%;
+  width: 128px; height: 184px; padding: 34px 12px 0;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  border-radius: 50% 50% 44% 44% / 64% 64% 36% 36%;
+  background: linear-gradient(170deg, #e4f56a 0%, var(--lime) 40%, #bfd42c 100%);
+  color: var(--ink);
+  transform: rotate(-11deg);
+  box-shadow: 0 22px 36px -18px color-mix(in oklab, var(--rosette-deep) 90%, transparent), inset -6px -8px 14px -6px color-mix(in oklab, #7d8a10 60%, transparent);
+  animation: drop 0.9s 0.7s var(--ease-out) both;
+}
+.sticker::after { /* блик топа */
+  content: ''; position: absolute; left: 22%; top: 9%; width: 18%; height: 44%; border-radius: 999px;
+  background: linear-gradient(to bottom, color-mix(in oklab, var(--base) 85%, transparent), transparent);
+  transform: rotate(8deg); pointer-events: none;
+}
+@keyframes drop { from { transform: rotate(-24deg) translateY(-18px); opacity: 0; } to { transform: rotate(-11deg); opacity: 1; } }
+.stickerBig { font-weight: 700; font-size: 27px; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; }
+.stickerTxt { margin-top: 6px; font-size: 14px; font-weight: 600; line-height: 1.15; }
+.stickerNote { margin-top: 10px; font-family: var(--hand); font-size: 17px; line-height: 1; color: var(--rosette-deep); }
+
+.facts {
+  grid-column: 1 / -1; grid-row: 2;
+  display: flex; align-items: center; justify-content: space-between; gap: 18px;
+  padding-inline: var(--gutter);
+  background: var(--rosette-deep);
+  font-size: 15px; font-weight: 500; white-space: nowrap;
+}
+
+@media (max-width: 1100px) {
+  .facts { font-size: 14px; }
+}
+@media (max-width: 860px) {
+  .hero { display: flex; flex-direction: column; height: auto; max-height: none; min-height: 0; }
+  .photo { height: 55vh; height: 55svh; min-height: 330px; flex: none; }
+  .img { object-position: 46% 60%; }
+  .copy { padding: 34px var(--gutter) 40px; }
+  .title { font-size: clamp(40px, 11.5vw, 60px); }
+  .sticker { left: auto; right: 16px; top: -128px; width: 104px; height: 150px; padding-top: 26px; }
+  .stickerBig { font-size: 22px; }
+  .stickerTxt { font-size: 12px; }
+  .stickerNote { font-size: 15px; margin-top: 6px; }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; padding: 18px var(--gutter); white-space: normal; font-size: 14px; line-height: 1.3; }
+}
+.photo :global(canvas[data-ready]) { opacity: 1 !important; }

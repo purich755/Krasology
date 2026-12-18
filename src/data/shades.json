@@ -1,0 +1,163 @@
+{
+ "red": {
+  "hex": "#af2825",
+  "lab": [
+   39.3,
+   53.3,
+   35.9
+  ],
+  "items": [
+   "red-1",
+   "red-2",
+   "red-3",
+   "red-4",
+   "red-5",
+   "red-6",
+   "red-7",
+   "red-8"
+  ]
+ },
+ "fuchsia": {
+  "hex": "#d65f82",
+  "lab": [
+   56.1,
+   50.3,
+   3.4
+  ],
+  "items": [
+   "fuchsia-1",
+   "fuchsia-2",
+   "fuchsia-3",
+   "fuchsia-4",
+   "fuchsia-5",
+   "fuchsia-6",
+   "fuchsia-7",
+   "fuchsia-8"
+  ]
+ },
+ "nude": {
+  "hex": "#d7af99",
+  "lab": [
+   74.3,
+   11.5,
+   16.3
+  ],
+  "items": [
+   "nude-1",
+   "nude-2",
+   "nude-3",
+   "nude-4",
+   "nude-5",
+   "nude-6",
+   "nude-7",
+   "nude-8"
+  ]
+ },
+ "milk": {
+  "hex": "#d8d1c8",
+  "lab": [
+   84.2,
+   0.9,
+   5.4
+  ],
+  "items": [
+   "milk-1",
+   "milk-2",
+   "milk-3",
+   "milk-4",
+   "milk-5",
+   "milk-6",
+   "milk-7",
+   "milk-8"
+  ]
+ },
+ "cocoa": {
+  "hex": "#5f4033",
+  "lab": [
+   30.2,
+   11.9,
+   13.4
+  ],
+  "items": [
+   "cocoa-1",
+   "cocoa-2",
+   "cocoa-3",
+   "cocoa-4",
+   "cocoa-5",
+   "cocoa-6",
+   "cocoa-7",
+   "cocoa-8"
+  ]
+ },
+ "lavender": {
+  "hex": "#9a8fa3",
+  "lab": [
+   61,
+   8.2,
+   -9.2
+  ],
+  "items": [
+   "lavender-1",
+   "lavender-2",
+   "lavender-3",
+   "lavender-4",
+   "lavender-5",
+   "lavender-6",
+   "lavender-7",
+   "lavender-8"
+  ]
+ },
+ "lime": {
+  "hex": "#b1b951",
+  "lab": [
+   72.6,
+   -17.2,
+   50.6
+  ],
+  "items": [
+   "lime-1",
+   "lime-2",
+   "lime-3",
+   "lime-4",
+   "lime-5",
+   "lime-6",
+   "lime-7"
+  ]
+ },
+ "green": {
+  "hex": "#4b6a5d",
+  "lab": [
+   42.2,
+   -14.4,
+   3.8
+  ],
+  "items": [
+   "green-1",
+   "green-2",
+   "green-3",
+   "green-4",
+   "green-5",
+   "green-6",
+   "green-7",
+   "green-8"
+  ]
+ },
+ "graphite": {
+  "hex": "#3c3937",
+  "lab": [
+   24.3,
+   0.7,
+   2
+  ],
+  "items": [
+   "graphite-1",
+   "graphite-2",
+   "graphite-3",
+   "graphite-4",
+   "graphite-5",
+   "graphite-6",
+   "graphite-7",
+   "graphite-8"
+  ]
+ }
+}

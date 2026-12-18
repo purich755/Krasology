@@ -1,0 +1,79 @@
+.pricing { --emboss-o: 0.22; --emboss-c: #163029; padding: clamp(84px, 10vw, 140px) 0; background: var(--velvet); color: var(--base); }
+.title { font-size: clamp(36px, 4.6vw, 64px); }
+.lead { margin-top: 14px; max-width: 46ch; font-size: 18px; color: color-mix(in oklab, var(--base) 84%, transparent); }
+
+.calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 430px); gap: clamp(28px, 4vw, 64px); margin-top: clamp(36px, 4vw, 56px); align-items: start; }
+.steps { display: grid; gap: 26px; }
+.step { display: grid; gap: 12px; }
+.stepT { font-size: 15px; font-weight: 600; color: color-mix(in oklab, var(--base) 78%, transparent); }
+.stepT span { font-weight: 400; margin-left: 8px; color: color-mix(in oklab, var(--base) 62%, transparent); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+/* переключатели в форме типсы: скруглённый «ноготь» сверху, плоское основание */
+.chip {
+  min-height: 46px; padding: 8px 18px 10px; border-radius: 22px 22px 10px 10px;
+  background: var(--velvet-soft); color: var(--base); font-size: 15px; font-weight: 500; white-space: nowrap;
+  box-shadow: inset 0 -3px 0 color-mix(in oklab, #0c1c17 45%, transparent);
+  transition: background-color 0.2s, color 0.2s, transform 0.25s var(--ease-out);
+}
+.chip:hover:not(:disabled) { background: color-mix(in oklab, var(--velvet-soft) 70%, var(--base)); }
+.chip[aria-checked='true'], .chip[aria-pressed='true'] { background: var(--base); color: var(--velvet); box-shadow: inset 0 -3px 0 var(--lime); transform: translateY(-2px); }
+.chip:disabled { opacity: 0.4; cursor: not-allowed; }
+.hint, .note { font-size: 14px; color: color-mix(in oklab, var(--base) 72%, transparent); max-width: 52ch; }
+.note { margin-top: -12px; }
+
+/* чек на молочной базе с перфорацией по верхнему и нижнему краю */
+.receipt { position: sticky; top: 96px; color: var(--ink); filter: drop-shadow(0 24px 30px color-mix(in oklab, #08140f 55%, transparent)); }
+.paper {
+  padding: 30px 28px 26px; background: var(--base);
+  -webkit-mask: radial-gradient(circle 7px at 50% 0, #0000 98%, #000) 0 0 / 22px 51% repeat-x, radial-gradient(circle 7px at 50% 100%, #0000 98%, #000) 0 100% / 22px 51% repeat-x;
+  mask: radial-gradient(circle 7px at 50% 0, #0000 98%, #000) 0 0 / 22px 51% repeat-x, radial-gradient(circle 7px at 50% 100%, #0000 98%, #000) 0 100% / 22px 51% repeat-x;
+}
+.rHead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 26px; }
+.rTime { font-size: 14px; color: var(--muted-ink); font-family: var(--sans); white-space: nowrap; }
+.rLines { margin-top: 16px; padding: 14px 0; border-top: 1.5px dashed color-mix(in oklab, var(--ink) 22%, transparent); border-bottom: 1.5px dashed color-mix(in oklab, var(--ink) 22%, transparent); display: grid; gap: 9px; font-size: 15px; }
+.rLines li { display: flex; justify-content: space-between; gap: 14px; }
+.rP { white-space: nowrap; color: var(--muted-ink); }
+.total { display: grid; gap: 4px; margin-top: 16px; }
+.tLabel { font-size: 14px; color: var(--muted-ink); }
+.tSum { font-size: clamp(26px, 2.4vw, 34px); font-weight: 600; letter-spacing: -0.01em; line-height: 1.1; color: var(--rosette-deep); }
+.moreBtn { display: none; }
+.branch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 20px; padding: 4px; border-radius: 999px; background: var(--nude); }
+.branch button { min-height: 40px; border-radius: 999px; font-size: 15px; font-weight: 500; white-space: nowrap; }
+.branch button[aria-checked='true'] { background: var(--base); box-shadow: 0 2px 6px color-mix(in oklab, var(--cocoa) 25%, transparent); font-weight: 600; }
+.go { width: 100%; margin-top: 12px; }
+.small { margin-top: 12px; font-size: 13px; color: var(--muted-ink); }
+
+/* полный прайс */
+.list { margin-top: clamp(64px, 7vw, 100px); }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.tab { min-height: 44px; padding: 0 18px; margin-inline: -2px; border-radius: 999px; font-size: 16px; font-weight: 500; white-space: nowrap; color: color-mix(in oklab, var(--base) 80%, transparent); }
+.tab:hover { background: color-mix(in oklab, var(--base) 8%, transparent); }
+.tab[aria-selected='true'] { background: var(--base); color: var(--velvet); }
+.panel { overflow: hidden; margin-top: 22px; }
+.tNote { font-size: 14px; color: color-mix(in oklab, var(--base) 70%, transparent); margin-bottom: 10px; }
+.rows { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(28px, 4vw, 64px); }
+.row { display: grid; grid-template-columns: auto auto minmax(16px, 1fr) auto; align-items: baseline; gap: 10px; padding: 12px 0; }
+.rowName { font-size: 16px; }
+.rowName small { display: block; font-size: 13px; color: color-mix(in oklab, var(--base) 64%, transparent); }
+.rowTime { font-size: 13px; color: color-mix(in oklab, var(--base) 62%, transparent); white-space: nowrap; }
+.dots { align-self: end; height: 1px; margin-bottom: 6px; background-image: radial-gradient(circle, color-mix(in oklab, var(--base) 45%, transparent) 1px, transparent 1.4px); background-size: 6px 2px; background-repeat: repeat-x; }
+.rowP { white-space: nowrap; font-weight: 600; font-size: 16px; }
+.rowP small { font-weight: 400; font-size: 13px; color: color-mix(in oklab, var(--base) 64%, transparent); }
+
+@media (max-width: 960px) {
+  .calc { grid-template-columns: minmax(0, 1fr); }
+  .receipt { position: sticky; top: auto; bottom: 10px; z-index: 5; }
+  .paper { padding: 18px 20px 16px; }
+  .receipt:not([data-more]) .rLines, .receipt:not([data-more]) .rHead { display: none; }
+  .total { margin-top: 4px; }
+  .moreBtn { display: inline-block; margin-top: 6px; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; color: var(--muted-ink); }
+  .receipt:not([data-more]) .small { display: none; }
+  .branch { margin-top: 12px; }
+  .rows { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .row { grid-template-columns: minmax(0, 1fr) auto; }
+  .rowTime { grid-column: 1; grid-row: 2; margin-top: -6px; }
+  .dots { display: none; }
+  .rowP { grid-row: 1 / span 2; grid-column: 2; }
+}

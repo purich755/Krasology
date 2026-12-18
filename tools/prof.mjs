@@ -1,0 +1,17 @@
+import { chromium } from 'playwright-core';
+const b = await chromium.launch({ executablePath: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', headless: true });
+const ctx = await b.newContext({ viewport: { width: 412, height: 823 }, isMobile: true, hasTouch: true });
+const p = await ctx.newPage();
+const c = await ctx.newCDPSession(p);
+await c.send('Emulation.setCPUThrottlingRate', { rate: 1 });
+await c.send('Profiler.enable'); await c.send('Profiler.setSamplingInterval', { interval: 200 });
+await c.send('Profiler.start');
+await p.goto('http://localhost:8741/', { waitUntil: 'load' });
+await p.waitForTimeout(2500);
+const { profile } = await c.send('Profiler.stop');
+const byId = new Map(profile.nodes.map((n) => [n.id, n]));
+const self = new Map(); const dt = profile.timeDeltas; 
+profile.samples.forEach((id, i) => { const n = byId.get(id); const f = n.callFrame; const k = (f.functionName || '(anon)') + ' ' + f.url.split('/').pop() + ':' + f.lineNumber; self.set(k, (self.get(k) || 0) + (dt[i] || 0)); });
+const top = [...self.entries()].sort((a, b) => b[1] - a[1]).slice(0, 25);
+for (const [k, v] of top) console.log((v / 1000).toFixed(0).padStart(6), 'ms', k);
+await b.close();
